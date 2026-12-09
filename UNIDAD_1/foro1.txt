@@ -1,0 +1,28 @@
+Foro 1: Estabilidad Móvil, Dart y el Desafío del Sound Null Safety
+Competencias y Datos Generales
+Asignatura: Programación IV (COM371) – Carrera de Sistemas Inteligentes.
+Unidad 1: Conceptos básicos de desarrollo móvil, plataformas y lenguajes de programación.
+Competencia Específica: Desarrollo de Algoritmos y Programación.
+Competencia Transversal: Pensamiento crítico y resolución de problemas.
+Resultado de Aprendizaje: Evaluar el impacto de la arquitectura de Sound Null Safety de Dart en la prevención de fallos críticos en producción dentro de dispositivos móviles.
+Consigna del Foro (Tópico de Discusión)
+El problema técnico en producción: Uno de los principales factores de insatisfacción del usuario en aplicaciones móviles (como banca web, pedidos o transporte) es el cierre intempestivo de la aplicación (app crash). En entornos reales, esto ocurre principalmente cuando un servicio web o base de datos retorna un valor ausente o nulo (null) y el lenguaje de programación intenta ejecutar operaciones sobre dicho valor no existente (Null Pointer Exception).
+
+Para solucionar este problema de raíz, Dart implementa Sound Null Safety (seguridad nula garantizada). A diferencia de otros lenguajes, Dart detecta estas vulnerabilidades durante la compilación y exige al desarrollador especificar si una variable puede o no ser nula desde la etapa de diseño de datos.
+
+Preguntas de Análisis y Reflexión
+Responda con criterio técnico y visión profesional los siguientes puntos:
+
+Impacto en el Usuario y Negocio: ¿Por qué un fallo por un dato nulo en una aplicación móvil resulta mucho más crítico que en una aplicación web tradicional?
+Criterio Técnico: ¿De qué manera la sintaxis de Dart (diferenciando tipos no anulables String de tipos anulables String?) cambia la mentalidad del programador antes de escribir una sola línea de código de interfaz?
+Alerta sobre el Uso de Inteligencia Artificial (Criterio Profesional)
+Las herramientas de IA generativa suelen ofrecer definiciones genéricas sobre Null Safety, pero frecuentemente omiten el análisis de contexto o generan explicaciones superficiales.
+
+Si decide apoyarse en IA para investigar el tema, no copie ni pegue la respuesta.
+Su rol como futuro Ingeniero en Sistemas Inteligentes es auditar, cuestionar y profundizar la información recibida. En su intervención debe reflejarse su análisis propio, contrastando la teoría con la realidad del desarrollo móvil.
+Reglas de Interacción y Evaluación
+Participación Individual: Publique su respuesta inicial abordando las dos preguntas de análisis.
+Mínimo 2 Réplicas Obligatorias: Debe interactuar de manera fundamentada con al menos dos (2) compañeros de clase.
+Las réplicas deben aportar debate técnico: enriquecer la postura planteada, identificar matices no contemplados en la prevención de errores o cuestionar respuestas que parezcan automáticas o carentes de análisis personal.
+Comentarios meramente descriptivos como "Excelente aporte", "Estoy de acuerdo" o "Muy clara tu respuesta" no serán tomados en cuenta para la calificación.
+

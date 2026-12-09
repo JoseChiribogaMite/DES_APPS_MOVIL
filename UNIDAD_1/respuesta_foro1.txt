@@ -1,0 +1,37 @@
+FORO 1: ESTABILIDAD MÓVIL, DART Y SOUND NULL SAFETY
+
+
+
+1. Impacto en el usuario y el negocio
+
+¿Por qué un fallo por un dato nulo en una aplicación móvil resulta más crítico que en una aplicación web tradicional?
+
+Si una app intenta usar un dato que no existe, puede interrumpirse una operación o cerrarse. Por ejemplo, el usuario podría perder lo que escribió, dejar un pedido incompleto o no saber si una transferencia terminó. Esto puede pasar si la conexión falla y el servicio envía una respuesta incompleta.
+
+
+
+En una página web, a veces se puede recargar la pantalla. En una app móvil, recuperar lo que el usuario estaba haciendo puede ser más difícil. No significa que la web no falle o que todo error cierre la app: depende de cómo se maneje. Pero si ocurre seguido, la gente puede dejar de confiar, desinstalar la app y dejar de usar el servicio.
+
+
+
+2. Criterio técnico: 
+
+ ¿De qué manera la sintaxis de Dart, al diferenciar `String` de `String?`, cambia la mentalidad del programador antes de crear la interfaz?
+
+
+
+String significa que el texto debe existir. String? significa que el texto puede faltar. Esta diferencia hace que el programador decida desde el inicio qué datos son obligatorios y cuáles son opcionales, antes de crear la pantalla. Por ejemplo, el primer nombre puede ser obligatorio y el segundo, opcional.
+
+
+
+Si la API no envía un dato opcional, se puede comprobar si existe, usar ?. para acceder a él con seguridad o ?? para dar un valor alternativo. Así no se supone que el servidor siempre envía todos los datos.
+
+
+
+Sound Null Safety ayuda a encontrar muchos errores antes de ejecutar la app. Sin embargo, usar ! obliga a Dart a tratar un dato como existente; si en realidad es null, la app puede fallar. Por eso también hay que revisar los datos que llegan del servidor.
+
+
+
+REFLEXIÓN
+
+La seguridad nula ayuda a prevenir errores, pero no piensa por el programador. En una app real puede faltar información o fallar la conexión. Pensar de antemano cómo manejar esos casos ayuda a que la app sea más estable y fácil de usar.

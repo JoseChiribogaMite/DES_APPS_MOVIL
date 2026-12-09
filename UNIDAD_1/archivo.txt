@@ -1,0 +1,32 @@
+FORO 1: ESTABILIDAD MÓVIL, DART Y SOUND NULL SAFETY
+
+PARTICIPACIÓN INICIAL
+
+1. Impacto en el usuario y el negocio
+
+Si una app intenta usar un dato que no existe, puede interrumpirse una operación o cerrarse. Por ejemplo, el usuario podría perder lo que escribió, dejar un pedido incompleto o no saber si una transferencia terminó. Esto puede pasar si la conexión falla y el servicio envía una respuesta incompleta.
+
+En una página web, a veces se puede recargar la pantalla. En una app móvil, recuperar lo que el usuario estaba haciendo puede ser más difícil. No significa que la web no falle o que todo error cierre la app: depende de cómo se maneje. Pero si ocurre seguido, la gente puede dejar de confiar, desinstalar la app y dejar de usar el servicio.
+
+2. ¿Qué cambia al usar String y String? en Dart?
+
+String significa que el texto debe existir. String? significa que el texto puede faltar. Esta diferencia hace que el programador decida desde el inicio qué datos son obligatorios y cuáles son opcionales, antes de crear la pantalla. Por ejemplo, el primer nombre puede ser obligatorio y el segundo, opcional.
+
+Si la API no envía un dato opcional, se puede comprobar si existe, usar ?. para acceder a él con seguridad o ?? para dar un valor alternativo. Así no se supone que el servidor siempre envía todos los datos.
+
+Sound Null Safety ayuda a encontrar muchos errores antes de ejecutar la app. Sin embargo, usar ! obliga a Dart a tratar un dato como existente; si en realidad es null, la app puede fallar. Por eso también hay que revisar los datos que llegan del servidor.
+
+REFLEXIÓN
+
+La seguridad nula ayuda a prevenir errores, pero no piensa por el programador. En una app real puede faltar información o fallar la conexión. Pensar de antemano cómo manejar esos casos ayuda a que la app sea más estable y fácil de usar.
+
+RÉPLICAS DE EJEMPLO
+(Adapta cada respuesta a lo que haya escrito tu compañero.)
+
+Réplica 1:
+
+También es importante pensar qué pasa si la API no envía un dato esperado. Aunque Dart ayuda a evitar errores, usar ! sin comprobar el dato todavía puede hacer que la app falle. ¿Qué harías para avisar que falta ese dato o mostrar una alternativa?
+
+Réplica 2:
+
+Si la app falla durante un pedido o un formulario, el usuario podría perder lo que todavía no se guardó. Por eso conviene manejar los datos que pueden faltar y los problemas de conexión. ¿Crees que sería mejor mostrar un valor alternativo o avisar claramente que falta información?

@@ -1,0 +1,17 @@
+¿Qué tienes que hacer?
+  
+  1. Publicar una respuesta inicial individual analizando dos preguntas:
+      • Impacto en el usuario y negocio: Por qué un error por un dato null (como un Null Pointer 
+      Exception al recibir datos de un servicio web o base de datos) es mucho más grave en una   
+      app móvil (banca, pedidos, transporte) que en una aplicación web tradicional.
+      • Criterio técnico: Cómo el diferenciar en Dart entre tipos no anulables (String) y        
+      anulables (String?) cambia la mentalidad del programador desde el diseño de datos, antes de
+      programar la interfaz.
+  2. Aplicar criterio profesional propio (auditoría de IA):
+      • No copiar ni pegar respuestas genéricas de IA. Si la usas para investigar, debes         
+      auditarla y contrastar la teoría con la realidad del desarrollo móvil.
+  3. Realizar mínimo 2 réplicas obligatorias a compañeros:
+      • Deben aportar debate técnico real (enriquecer ideas, señalar matices de prevención de    
+      errores o cuestionar argumentos superficiales con respeto). Comentarios vacíos como        
+      "Excelente aporte" o "Estoy de acuerdo" no cuentan.
+

@@ -1,0 +1,53 @@
+Analisis del impacto en el usuario y negocio 
+Excelente
+Fundamenta con alto rigor técnico y pensamiento crítico por qué un fallo por dato nulo es más crítico en entornos móviles que en web (cierre intempestivo, pérdida de estado, experiencia de usuario y desinstalación), vinculando impecablemente la calidad del software con la sostenibilidad del negocio.
+
+4,5
+Satisfactorio
+Argumenta adecuadamente la diferencia de impacto entre el entorno móvil y web, pero el análisis sobre la experiencia de usuario o la afectación a los objetivos de la organización se presenta con poca profundidad.
+
+3,38
+No satisfactorio
+Explica de forma vaga o superficial la diferencia entre fallos en aplicaciones móviles vs. web. Su fundamentación carece de rigor reflexivo o no logra vincular la falla técnica con el contexto del negocio.
+
+2,25
+
+Criterio técnico de sintaxis y paradigmas dart
+Excelente
+Demuestra comprensión profunda del Sound Null Safety al analizar cómo la diferenciación sintáctica de tipos no anulables (String) y anulables (String?) transforma la mentalidad del programador desde la fase de diseño de datos, promoviendo la calidad y eficiencia del software.
+
+4,5
+Satisfactorio
+Explica la sintaxis de Dart para tipos anulables y no anulables, pero no profundiza lo suficiente en el cambio de paradigma conceptual que exige al desarrollador antes de escribir código de interfaz.
+
+3,38
+No satisfactorio
+Describe la diferencia entre String y String? únicamente de manera teórica o memorística, sin evidenciar el análisis del cambio de mentalidad en la arquitectura de la solución.
+
+2,25
+
+Criterio profesional y auditoría de iA 20 %
+Excelente
+Refleja un juicio profesional autónomo y crítico al auditar la información (provenga o no de herramientas de IA), contrastando postulados teóricos con la realidad práctica e impredecible del desarrollo móvil.
+
+3
+Satisfactorio
+Muestra un análisis propio y técnicamente correcto, pero depende en parte de conceptos teóricos genéricos, demostrando un nivel moderado de contraste con el desarrollo en el entorno real.
+
+2,25
+No satisfactorio
+Presenta un aporte genérico, abstracto o derivado de un copiado/pegado de IA sin auditar. Carece de la postura crítica y la voz propia esperada de un futuro Ingeniero en Sistemas Inteligentes.
+
+1,5
+
+Debate y réplicas técnicas en comunidad
+Excelente
+Realiza 2 o más réplicas altamente fundamentadas que enriquecen la discusión técnica, cuestionando posturas, aportando matices de prevención de errores o identificando vacíos conceptuales con respeto y rigor.
+
+3
+Satisfactorio
+Realiza las 2 réplicas obligatorias aportando comentarios pertinentes, aunque con un nivel limitado de profundización técnica o cuestionamiento crítico hacia las aportaciones de sus compañeros.
+
+2,25
+No satisfactorio
+Realiza solo 1 réplica con contenido técnico, o sus intervenciones son puramente elogiosas o vacías (ej. "Excelente aporte", "Estoy de acuerdo"), las cuales no aportan al debate técnico.
