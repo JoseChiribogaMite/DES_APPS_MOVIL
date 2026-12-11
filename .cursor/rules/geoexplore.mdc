@@ -1,0 +1,34 @@
+---
+description: GeoExplore — Reglas de proyecto y punto de entrada al sistema de conocimiento (memoria técnica en docs/project/ y skills/)
+globs: "**/*.dart, **/*.yaml, **/*.md"
+alwaysApply: true
+---
+# GeoExplore — Reglas para Cursor
+
+Adaptador portable para **Cursor**. La fuente única de verdad es [`AGENTS.md`](../../AGENTS.md) y la memoria técnica en [`docs/project/`](../../docs/project/). Este archivo no duplica el conocimiento; solo lo referencia.
+
+## Lectura obligatoria antes de editar código
+
+1. `AGENTS.md`
+2. `docs/project/PROJECT_RULES.md`
+3. `docs/project/PROJECT_CONTEXT.md`
+4. `docs/continuity/SESSION_LOG.md`
+5. `docs/project/TASKS.md`
+6. `docs/project/REQUIREMENTS.md` y `docs/project/ARCHITECTURE.md`
+7. `skills/README.md` (elegir el Skill de la tarea)
+
+## Reglas no negociables
+
+- **R1–R8** y la rúbrica de 30 pts (`Actividad_int_1/Actividad_Integradoradocx.docx`) son autoridad máxima. No inventar ni relajar requisitos.
+- **Stack fijo:** Flutter + Dart, `http`, `provider`, `shared_preferences`. No sustituir tecnologías sin autorización.
+- **Null Safety estricto:** prohibido `!` o casts inseguros sobre JSON externo.
+- **R8:** carpetas `models/`, `services/`, `screens/`, `widgets/` y pantallas `< 250` líneas; `flutter analyze` sin advertencias.
+- **Separación de repos:** el conocimiento vive en `DES_APLIC_MOVIL`; el código entregable en `../geo_explore`.
+- **Nunca declarar tarea completada sin evidencia** verificada.
+- **No publicar** (push/Release/Issue/PR) sin autorización.
+
+## Ubicación de la app
+
+```text
+/home/cideif/Documentos/Proyect-Local/Uni_ejercicios/BIMESTRE 6 2026/geo_explore
+```

@@ -136,36 +136,37 @@ git commit -m "chore: initialize flutter project files and gitignore"
 
 ---
 
-### Paso 2 — Configurar dependencias y verificar la API REST Countries
+### Paso 2 — Configurar dependencias y verificar la API de países
 
 #### Objetivo
-Instalar los paquetes `http`, `provider` y `shared_preferences`, y probar desde terminal la respuesta real de REST Countries antes de escribir código Dart.
+Instalar los paquetes `http`, `provider` y `shared_preferences`, y probar desde terminal la respuesta real de la API antes de escribir código Dart.
 
 #### Qué hacer punto por punto
 1. Instala los tres paquetes oficiales mediante `flutter pub add`.
 2. Revisa `pubspec.yaml` para confirmar que no hay dependencias innecesarias.
-3. Prueba el endpoint real de REST Countries con `curl` para inspeccionar el JSON que devuelve.
-4. Confirma conectividad ejecutando `flutter pub get`.
-5. Registra el cambio en Git.
+3. Prueba el endpoint real con `curl` para inspeccionar el JSON que devuelve.
+4. Confirma conectividad ejecutando `flutter pub get`, `flutter analyze` y `flutter test`.
+5. Registra los cambios en Git (`pubspec.yaml`, `pubspec.lock` y archivos de plugins generados).
 
 #### Comandos
 ```bash
 cd "/home/cideif/Documentos/Proyect-Local/Uni_ejercicios/BIMESTRE 6 2026/geo_explore"
 flutter pub add http provider shared_preferences
 flutter pub get
+flutter analyze
 
-# Probar el endpoint real de REST Countries (máximo 10 campos en ?fields=)
-curl -s "https://restcountries.com/v3.1/all?fields=name,cca3,flags,capital,region,subregion,population,languages,currencies" | head -c 800
+# Probar el endpoint real gratuito y sin clave (APICountries, esquema REST Countries v2)
+curl -sSL "https://www.apicountries.com/countries" | head -c 800
 echo ""
 ```
 
 #### Consejos y aclaraciones
-- **¡Advertencia muy importante de REST Countries v3.1!** El endpoint `/v3.1/all` actualmente **exige** el parámetro `?fields=...` y permite un **máximo de 10 campos** separados por coma (sin espacios). Si llamas a `https://restcountries.com/v3.1/all` sin `?fields=` o pides más de 10 campos, la API responde **HTTP 400** (`'fields' query not specified or you're requesting more than 10 fields`).
-  - Los 9 campos propuestos arriba (`name,cca3,flags,capital,region,subregion,population,languages,currencies`) cubren todo lo que necesita GeoExplore y respetan el límite.
-- **¿Por qué `http` en lugar de `dio`?** Para 2 endpoints simples (`all` y `name/{query}`), `http` es ligero, oficial de Dart y más fácil de explicar en una defensa oral.
-- **Commit:**
+- **Hallazgo real verificado el 2026-12-09 sobre `restcountries.com`:** Al probar `https://restcountries.com/v3.1/all` con `curl -sSL`, devuelve `"code": "countries.version_deprecated"` indicando que `/v1`–`/v4` fueron retirados y `/v5` exige cuenta y clave (`Authorization: Bearer YOUR_KEY`).
+- **Solución gratuita y sin API key (acorde con la guía):** **`https://www.apicountries.com/countries`** y **`https://www.apicountries.com/name/{query}`** están activos, son gratuitos, no requieren API key y devuelven 250 países con banderas (`flags.png`), capital, región, subregión, población, idiomas y monedas. (Si prefieres usar `restcountries.com/v5` con una API key gratuita propia, también es válido, pero `apicountries.com` cumple literalmente el requisito de *"gratuitas y sin clave"*).
+- **¿Por qué `http` en lugar de `dio`?** Para 2 endpoints simples (`countries` y `name/{query}`), `http` es ligero, oficial de Dart y más fácil de explicar en una defensa oral.
+- **Commit (incluye los registradores de plugins generados para Linux/macOS/Windows):**
 ```bash
-git add pubspec.yaml pubspec.lock
+git add .
 git commit -m "chore: configure http, provider and shared_preferences dependencies"
 ```
 
@@ -174,20 +175,20 @@ git commit -m "chore: configure http, provider and shared_preferences dependenci
 ### Paso 3 — Crear el modelo de datos `Country` (Requisito R3)
 
 #### Objetivo
-Crear `lib/models/country.dart` con null safety estricto, constructor `fromJson` resiliente a campos faltantes y `toJson` si se necesita serialización.
+Crear `lib/models/country.dart` con null safety estricto, constructor `fromJson` resiliente a campos faltantes (esquema real de `apicountries.com`) y `toJson` si se necesita serialización.
 
 #### Qué hacer punto por punto
-1. Analiza la estructura real del JSON de REST Countries:
-   - `cca3`: código único de 3 letras (ej. `"ECU"`), ideal como ID para favoritos.
-   - `name`: objeto `{"common": "Ecuador", "official": "Republic of Ecuador"}`.
-   - `flags`: objeto `{"png": "https://...", "svg": "..."}` (usar `png` porque `Image.network` soporta PNG de forma nativa sin paquete SVG).
-   - `capital`: lista de strings `["Quito"]`, que puede venir vacía o nula en territorios especiales (ej. Antártida).
+1. Analiza la estructura real verificada del JSON de `https://www.apicountries.com/countries`:
+   - `alpha3Code` (o `cioc`): código único de 3 letras (ej. `"ECU"`), ideal como ID para favoritos.
+   - `name`: string `"Ecuador"` (y `nativeName`: `"Ecuador"`).
+   - `flags`: objeto `{"png": "https://flagcdn.com/w320/ec.png", "svg": "..."}` (usar `png` porque `Image.network` soporta PNG de forma nativa sin paquete SVG).
+   - `capital`: string `"Quito"` (fallback `'Sin capital'` si falta).
    - `region` y `subregion`: strings (ej. `"Americas"`, `"South America"`).
    - `population`: entero (`int`).
-   - `languages`: mapa `{"spa": "Spanish"}` (puede faltar en algunos territorios).
-   - `currencies`: mapa `{"USD": {"name": "United States dollar", "symbol": "$"}}`.
+   - `languages`: lista de objetos `[{"name": "Spanish", ...}]`.
+   - `currencies`: lista de objetos `[{"code": "USD", "name": "United States dollar", "symbol": "$"}]`.
 2. Crea `lib/models/country.dart` manejando todos esos casos con valores por defecto seguros (`'Sin capital'`, `'Sin región'`, `[]`, etc.) para evitar excepciones `Null check operator used on a null value`.
-3. Implementa `==` y `hashCode` basados en `code` (`cca3`) o utiliza `code` como clave en `FavoritesProvider`.
+3. Implementa `==` y `hashCode` basados en `code` (`alpha3Code`) o utiliza `code` como clave en `FavoritesProvider`.
 
 #### Estructura sugerida para `lib/models/country.dart`
 ```dart
@@ -217,51 +218,85 @@ class Country {
   });
 
   factory Country.fromJson(Map<String, dynamic> json) {
-    final nameMap = json['name'] as Map<String, dynamic>? ?? {};
-    final flagsMap = json['flags'] as Map<String, dynamic>? ?? {};
-    final capitalList = json['capital'] as List<dynamic>? ?? [];
-    final languagesMap = json['languages'] as Map<String, dynamic>? ?? {};
-    final currenciesMap = json['currencies'] as Map<String, dynamic>? ?? {};
+    final rawName = json['name'];
+    final String parsedName;
+    final String parsedOfficialName;
+    if (rawName is Map<String, dynamic>) {
+      parsedName = rawName['common']?.toString() ?? 'Sin nombre';
+      parsedOfficialName = rawName['official']?.toString() ?? parsedName;
+    } else {
+      parsedName = rawName?.toString() ?? 'Sin nombre';
+      parsedOfficialName = json['nativeName']?.toString() ?? parsedName;
+    }
 
-    final parsedCurrencies = currenciesMap.values
-        .whereType<Map<String, dynamic>>()
-        .map((c) {
-          final cname = c['name']?.toString() ?? '';
-          final symbol = c['symbol']?.toString() ?? '';
-          return symbol.isNotEmpty ? '$cname ($symbol)' : cname;
-        })
-        .where((s) => s.isNotEmpty)
-        .toList();
+    final flagsMap = json['flags'] as Map<String, dynamic>? ?? {};
+
+    final rawCapital = json['capital'];
+    String parsedCapital = 'Sin capital';
+    if (rawCapital is List && rawCapital.isNotEmpty) {
+      parsedCapital = rawCapital.first.toString();
+    } else if (rawCapital is String && rawCapital.trim().isNotEmpty) {
+      parsedCapital = rawCapital.trim();
+    }
+
+    final rawLanguages = json['languages'];
+    final List<String> parsedLanguages = [];
+    if (rawLanguages is List) {
+      for (final item in rawLanguages) {
+        if (item is Map<String, dynamic> && item['name'] != null) {
+          parsedLanguages.add(item['name'].toString());
+        } else if (item != null) {
+          parsedLanguages.add(item.toString());
+        }
+      }
+    } else if (rawLanguages is Map<String, dynamic>) {
+      parsedLanguages.addAll(rawLanguages.values.map((e) => e.toString()));
+    }
+
+    final rawCurrencies = json['currencies'];
+    final List<String> parsedCurrencies = [];
+    final Iterable<dynamic> currencyItems = rawCurrencies is List
+        ? rawCurrencies
+        : (rawCurrencies is Map<String, dynamic> ? rawCurrencies.values : const []);
+    for (final c in currencyItems.whereType<Map<String, dynamic>>()) {
+      final cname = c['name']?.toString() ?? '';
+      final symbol = c['symbol']?.toString() ?? '';
+      final formatted = symbol.isNotEmpty ? '$cname ($symbol)' : cname;
+      if (formatted.isNotEmpty) parsedCurrencies.add(formatted);
+    }
 
     return Country(
-      code: json['cca3']?.toString() ?? '',
-      name: nameMap['common']?.toString() ?? 'Sin nombre',
-      officialName: nameMap['official']?.toString() ?? 'Sin nombre oficial',
+      code: (json['alpha3Code'] ?? json['cioc'] ?? '').toString(),
+      name: parsedName,
+      officialName: parsedOfficialName,
       flagUrl: flagsMap['png']?.toString() ?? '',
-      capital: capitalList.isNotEmpty ? capitalList.first.toString() : 'Sin capital',
+      capital: parsedCapital,
       region: json['region']?.toString() ?? 'Sin región',
       subregion: json['subregion']?.toString() ?? 'Sin subregión',
       population: (json['population'] as num?)?.toInt() ?? 0,
-      languages: languagesMap.values.map((e) => e.toString()).toList(),
+      languages: parsedLanguages,
       currencies: parsedCurrencies,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'cca3': code,
-        'name': {'common': name, 'official': officialName},
+        'alpha3Code': code,
+        'name': name,
+        'nativeName': officialName,
         'flags': {'png': flagUrl},
-        'capital': [capital],
+        'capital': capital,
         'region': region,
         'subregion': subregion,
         'population': population,
+        'languages': languages.map((l) => {'name': l}).toList(),
+        'currencies': currencies.map((c) => {'name': c}).toList(),
       };
 }
 ```
 
 #### Consejos y aclaraciones
 - Usar `(json['population'] as num?)?.toInt() ?? 0` es más seguro que `as int?` por si algún JSON devuelve un número como `double`.
-- Verificar que `code` (`cca3`) nunca quede vacío; si la respuesta trajera algún registro sin código, se puede filtrar en el servicio.
+- Verificar que `code` (`alpha3Code`) nunca quede vacío; si la respuesta trajera algún registro sin código, se puede filtrar en el servicio.
 
 #### Comandos
 ```bash
@@ -275,14 +310,13 @@ git commit -m "feat: create Country data model with null-safe fromJson"
 ### Paso 4 — Implementar el servicio REST `CountryService` (Requisito R2)
 
 #### Objetivo
-Crear `lib/services/country_service.dart` para consultar REST Countries de forma asíncrona (`async`/`await`, `Future`), decodificar UTF-8 correctamente y lanzar errores descriptivos ante fallos de red o HTTP.
+Crear `lib/services/country_service.dart` para consultar la API de países de forma asíncrona (`async`/`await`, `Future`), decodificar UTF-8 correctamente y lanzar errores descriptivos ante fallos de red o HTTP.
 
 #### Qué hacer punto por punto
-1. Define una constante con los campos permitidos:
-   `_fields = 'name,cca3,flags,capital,region,subregion,population,languages,currencies'`.
+1. Define la URL base: `static const String _baseUrl = 'https://www.apicountries.com';`.
 2. Implementa dos métodos:
-   - `Future<List<Country>> fetchAllCountries()`: llama a `https://restcountries.com/v3.1/all?fields=$_fields`, ordena alfabéticamente por `name`.
-   - `Future<List<Country>> searchCountries(String query)`: llama a `https://restcountries.com/v3.1/name/${Uri.encodeComponent(query.trim())}?fields=$_fields`.
+   - `Future<List<Country>> fetchAllCountries()`: llama a `$_baseUrl/countries`, ordena alfabéticamente por `name`.
+   - `Future<List<Country>> searchCountries(String query)`: llama a `$_baseUrl/name/${Uri.encodeComponent(query.trim())}`.
 3. Maneja respuestas HTTP:
    - `200`: decodifica con `utf8.decode(response.bodyBytes)` (clave para acentos como *México*, *Perú*, *España*) y mapea con `Country.fromJson`.
    - `404` en búsqueda: devuelve lista vacía `[]` (no es un error de red, simplemente no hubo coincidencias, útil para el estado "sin resultados" de R5).
@@ -326,7 +360,7 @@ Implementar la técnica de investigación (**gestión de estado con `Provider`**
 - **Diferencia conceptual clave (para tu defensa oral y README):**
   - `Provider` (`ChangeNotifier`) resuelve **compartir estado en memoria** entre `ExplorerScreen`, `CountryDetailScreen` y `FavoritesScreen` sin pasar callbacks ni `setState` en cascada.
   - `shared_preferences` resuelve la **persistencia en disco** para que los códigos favoritos sobrevivan al cierre total de la app.
-- **¿Por qué guardar códigos (`cca3`) y no objetos completos?** Es ligero, ideal para `shared_preferences` (`List<String>`), y permite reconstruir la lista de favoritos cruzando los códigos con los países ya cargados de la API. *(Opcional: si quieres que `FavoritesScreen` funcione incluso sin internet tras abrir la app, puedes almacenar una caché JSON ligera o explicar claramente en el README cómo se combinan).*
+- **¿Por qué guardar códigos (`alpha3Code`) y no objetos completos?** Es ligero, ideal para `shared_preferences` (`List<String>`), y permite reconstruir la lista de favoritos cruzando los códigos con los países ya cargados de la API. *(Opcional: si quieres que `FavoritesScreen` funcione incluso sin internet tras abrir la app, puedes almacenar una caché JSON ligera o explicar claramente en el README cómo se combinan).*
 
 #### Comandos
 ```bash
@@ -461,7 +495,7 @@ Crear `lib/screens/country_detail_screen.dart` que reciba el objeto `Country` de
    - Nombre común y nombre oficial.
    - Botón de favorito en el `AppBar` conectado a `FavoritesProvider` (`isFavorite` / `toggleFavorite`).
    - Tarjetas o filas informativas (`ListTile` o widget auxiliar `_InfoRow` privado en el mismo archivo si es corto):
-     - Código (`cca3`)
+     - Código (`alpha3Code`)
      - Capital
      - Región y subregión
      - Población formateada (ej. con separadores de miles)

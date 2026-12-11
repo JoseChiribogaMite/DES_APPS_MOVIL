@@ -1,0 +1,27 @@
+=== SHOW 49443eb ===
+49443eb fix: guard sorting empty country list
+ lib/services/country_service.dart |   1 +
+ test/country_model_test.dart      | 135 ++++++++++++++++++++++++++++++++++++++
+ test/country_service_test.dart    |  83 +++++++++++++++++++++++
+ test/favorites_provider_test.dart |  64 ++++++++++++++++++
+ 4 files changed, 283 insertions(+)
+=== SHOW a1d814e ===
+a1d814e se agregan imagenes de pruebas app
+ docs/screenshots/busqueda.png       | Bin 0 -> 16035 bytes
+ docs/screenshots/busqueda_vacia.png | Bin 0 -> 18609 bytes
+ docs/screenshots/captura_02.png     | Bin 0 -> 58850 bytes
+ docs/screenshots/cargando.png       | Bin 0 -> 587632 bytes
+ docs/screenshots/detalle.png        | Bin 0 -> 35064 bytes
+ docs/screenshots/error.png          | Bin 0 -> 20289 bytes
+ docs/screenshots/explorador.png     | Bin 0 -> 53002 bytes
+ docs/screenshots/favoritos.png      | Bin 0 -> 22871 bytes
+ docs/screenshots/iniciando.png      | Bin 0 -> 501185 bytes
+ docs/screenshots/persistencia.png   | Bin 0 -> 310452 bytes
+ docs/screenshots/reiniciando.png    | Bin 0 -> 477046 bytes
+ docs/screenshots/validacion.png     | Bin 0 -> 60176 bytes
+ 12 files changed, 0 insertions(+), 0 deletions(-)
+=== TEST TRACKED? ===
+test/country_model_test.dart
+test/country_service_test.dart
+test/favorites_provider_test.dart
+test/widget_test.dart
